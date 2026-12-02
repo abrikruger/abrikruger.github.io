@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Models | Abri Kruger</title>
+<meta name="description" content="The mathematical models behind Abri Kruger's research: coupled-cell storage, plastic coupling between systems, a tissue graft model and a two-cell voltage derivation.">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<meta name="theme-color" content="#0f2a2e">
+<meta property="og:type" content="website">
+<meta property="og:title" content="The Models | Abri Kruger">
+<meta property="og:description" content="The mathematical models behind Abri Kruger's research: coupled-cell storage, plastic coupling between systems, a tissue graft model and a two-cell voltage derivation.">
+<meta property="og:url" content="https://abrikruger.github.io/projects/models.html">
+<meta property="og:image" content="https://abrikruger.github.io/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Karla:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/theme.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}]})"></script>
+</head>
+<body>
+<header class="topbar"><div class="wrap"><a class="name" href="../index.html">Abri Kruger</a><nav aria-label="Sections"><a href="../index.html#research">Research</a><a href="../index.html#modeling">Modeling</a><a href="../index.html#bci">BCI</a><a href="../index.html#ai">AI</a><a href="../index.html#hardware">Hardware</a><a href="../index.html#contact">Contact</a></nav></div></header>
+<main>
+<section class="proj-head"><div class="wrap">
+  <a class="back" href="../index.html#modeling">Back to all projects</a>
+  <h1>The models</h1>
+  <p class="sub">The equations behind my cell and tissue research, written as they run in my code.</p>
+  <dl class="facts">
+    <div><dt>Model types</dt><dd>Coupled ODEs, stochastic difference equations, network coupling, steady-state circuits</dd></div>
+    <div><dt>Methods</dt><dd>Euler and Euler&ndash;Maruyama integration, parameter sweeps, analytic checks</dd></div>
+    <div><dt>Tools</dt><dd>Python, NumPy, SciPy, Matplotlib</dd></div>
+    <div><dt>Status</dt><dd>Placeholder parameters; math review with a professor planned</dd></div>
+  </dl>
+</div></section>
+
+<article class="article"><div class="wrap">
+
+  <h2 id="tissue">Tissue graft model</h2>
+  <p>From <a href="resistance-without-influence.html">Resistance Without Influence</a>. Each cell on a 20 &times; 20 periodic grid has a reading state \(r\), and hidden consolidation \(c\) slows how fast it can change.</p>
+  <figure class="eqfig">
+    <div class="math">\[ r_{t+1} = r_t + \frac{-0.05\,a\,V'(r_t) + \theta + k\,(\langle r \rangle_{\text{nbr}} - r_t)}{1 + c_t} + \xi_t \]</div>
+    <div class="math">\[ V'(r) = 4\,(r - r_L)(r - r_H)(r - r_M) \qquad c_{t+1} = \max\!\big(c_t + g\,s_t - d\,(1 - s_t)\,c_t,\ 0\big) \]</div>
+    <dl>
+      <dt>\(V'(r)\)</dt><dd>a double well with two stable states, host (\(r_L = 0.7\)) and graft (\(r_H = 1.3\))</dd>
+      <dt>\(\theta\)</dt><dd>tilt that favors one state, so I can choose who should win</dd>
+      <dt>\(k\,(\langle r \rangle_{\text{nbr}} - r)\)</dt><dd>pull toward the mean of the four neighbors</dd>
+      <dt>\(c\)</dt><dd>consolidation; grows while a cell stays near its own slow running average (\(s_t\) near 1), decays otherwise</dd>
+      <dt>\(\xi_t\)</dt><dd>Gaussian noise</dd>
+    </dl>
+    <figcaption>Nothing in the rules refers to age. Old groups simply developed longer.</figcaption>
+  </figure>
+  <p>The chromatin version replaces \(1/(1+c)\) with a self-reinforcing mark \(M\) that pushes each cell back toward its former state:</p>
+  <figure class="eqfig">
+    <div class="math">\[ M_{t+1} = \mathrm{clip}\Big(M_t + \varepsilon\big[\sigma(r_t)\,(a + b\,\lvert M_t \rvert) - e\,M_t\big],\ -1,\ 1\Big), \qquad \sigma(r) = \tanh\!\Big(\frac{r - r_M}{0.1}\Big) \]</div>
+    <div class="math">\[ r_{t+1} = r_t - 0.05\,a\,V'(r_t) + \theta + \beta M_t + k\,(\langle r \rangle_{\text{nbr}} - r_t) + \xi_t \]</div>
+  </figure>
+
+  <h2 id="storage">Learning and storage in coupled cells</h2>
+  <p>From <a href="learn-alone-store-together.html">Learn Alone, Store Together</a>. 100 cells with a fast state \(c_i\), a shared signal \(S\), and in Model B a slow mark \(m_i\). The switch \(k\) is 0 while coupling is blocked.</p>
+  <figure class="eqfig">
+    <div class="math">\[ \frac{dc_i}{dt} = u_i(1-c_i) - \lambda c_i + k\big[g(\bar c - c_i) + \beta F(S)(1-c_i)\big] + \gamma m_i (1-c_i) \]</div>
+    <div class="math">\[ \frac{dS}{dt} = k\,\alpha\,\bar c - \delta S \qquad \frac{dm_i}{dt} = k\,k_m F(S)(1-m_i) \qquad F(S) = \frac{S^n}{\theta^n + S^n} \]</div>
+    <dl>
+      <dt>\(u_i(1-c_i)\)</dt><dd>learning: the stimulus changes the cell on its own</dd>
+      <dt>\(g(\bar c - c_i)\)</dt><dd>averaging toward the group</dd>
+      <dt>\(\beta F(S)(1-c_i)\)</dt><dd>storage, switched on once the shared signal passes threshold \(\theta\)</dd>
+      <dt>\(\gamma m_i(1-c_i)\)</dt><dd>support from the slow mark (Model B only)</dd>
+    </dl>
+  </figure>
+
+  <h2 id="plastic">Two systems with plastic coupling</h2>
+  <p>From <a href="where-history-lives.html">Where History Lives</a>. Two systems with five features each, integrated with the Euler&ndash;Maruyama method. The coupling between them decays, renews, and is worn down by how different they are.</p>
+  <figure class="eqfig">
+    <div class="math">\[ dA_i = \big[-k_b(A_i - b) + c\,(B_i - A_i) + s_A(t) + \eta\,h_{A,i}\big]\,dt + \sigma\,dW_t \]</div>
+    <div class="math">\[ \frac{dh_{A,i}}{dt} = -\frac{h_{A,i}}{\tau_e} + s_A(t) \qquad \frac{dc}{dt} = -\delta c + \rho(1-c) - r\,c\,\tfrac{1}{5}\textstyle\sum_i \lvert A_i - B_i \rvert \]</div>
+    <dl>
+      <dt>\(h_{A,i}\)</dt><dd>a fading echo of past input</dd>
+      <dt>\(c\)</dt><dd>coupling between the two systems</dd>
+    </dl>
+    <figcaption>Later versions add a learned connection matrix between features, strengthened when features are active together.</figcaption>
+  </figure>
+
+  <h2 id="voltage">Voltage in two coupled cells</h2>
+  <p>A derivation I worked through from Ohm's law. Current \(I\) enters cell 1 and leaves through its membrane, or crosses the gap junction and leaves through cell 2.</p>
+  <figure class="eqfig">
+    <div class="math">\[ I = g_1 V_1 + g_j (V_1 - V_2), \qquad g_j (V_1 - V_2) = g_2 V_2 \]</div>
+    <div class="math">\[ V_1 = \frac{I\,(g_2 + g_j)}{g_1 g_2 + g_1 g_j + g_2 g_j}, \qquad \frac{V_2}{V_1} = \frac{g_j}{g_2 + g_j} \]</div>
+    <dl>
+      <dt>\(g_1, g_2\)</dt><dd>membrane conductances of each cell</dd>
+      <dt>\(g_j\)</dt><dd>gap-junction conductance</dd>
+    </dl>
+    <figcaption>The coupling coefficient \(V_2/V_1\) is how much of cell 1's voltage change reaches cell 2.</figcaption>
+  </figure>
+
+  <div class="next-prev"><a href="../index.html#modeling">Back to modeling</a><a href="resistance-without-influence.html">Next: Resistance Without Influence</a></div>
+</div></article>
+</main>
+</body>
+</html>

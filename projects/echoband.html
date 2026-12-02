@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EchoBand | Abri Kruger</title>
+<meta name="description" content="EchoBand: an obstacle-alert wearable built on a micro:bit and tested blindfolded. By Abri Kruger.">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<meta name="theme-color" content="#0f2a2e">
+<meta property="og:type" content="website">
+<meta property="og:title" content="EchoBand | Abri Kruger">
+<meta property="og:description" content="EchoBand: an obstacle-alert wearable built on a micro:bit and tested blindfolded. By Abri Kruger.">
+<meta property="og:url" content="https://abrikruger.github.io/projects/echoband.html">
+<meta property="og:image" content="https://abrikruger.github.io/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Karla:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/theme.js"></script>
+</head>
+<body>
+<header class="topbar"><div class="wrap"><a class="name" href="../index.html">Abri Kruger</a><nav aria-label="Sections"><a href="../index.html#research">Research</a><a href="../index.html#modeling">Modeling</a><a href="../index.html#bci">BCI</a><a href="../index.html#ai">AI</a><a href="../index.html#hardware">Hardware</a><a href="../index.html#contact">Contact</a></nav></div></header>
+<main>
+<section class="proj-head"><div class="wrap">
+  <a class="back" href="../index.html#hardware">Back to all projects</a>
+  <h1>EchoBand</h1>
+  <p class="sub">An obstacle-alert wearable, and what testing it taught me about people adapting to devices.</p>
+  <dl class="facts">
+    <div><dt>Type</dt><dd>Wearable prototype, HCIN 720 lab</dd></div>
+    <div><dt>When</dt><dd>November 2026</dd></div>
+    <div><dt>Status</dt><dd>Built and tested</dd></div>
+    <div><dt>Hardware</dt><dd>micro:bit, distance sensor, speaker, dial</dd></div>
+  </dl>
+</div></section>
+
+<article class="article"><div class="wrap">
+  <h2>Who it is for</h2>
+  <p>People with low vision moving through unfamiliar public spaces, where the layout is new and other people are moving around. It is meant to be worn on the wrist.</p>
+
+  <h2>How it works</h2>
+  <ul>
+    <li>The beeps get faster as an obstacle gets closer.</li>
+    <li>A dial lets the wearer choose how early the warning starts, so they decide how much warning feels right.</li>
+    <li>Planned alternative: vibration, for anyone who cannot hear the beeps or wants a quieter warning.</li>
+  </ul>
+
+  <h2>Tuning it</h2>
+  <p>I walked the course myself first. The beeps weren't noticeable enough, so I raised the pitch and changed the spacing. The warning distance was wrong in both directions: at first it fired only when I was right at the wall, then it fired so early I got three false alarms in one walkthrough. The sensor also picked up the ceiling, which showed me early that its direction mattered.</p>
+
+  <h2>Testing</h2>
+  <p>I tested it with my brother in our basement hallways over three trials. For each one I blindfolded him, turned him around, led him to a new spot, and had him walk to another, staying close to spot him.</p>
+  <div class="table-scroll"><table class="results">
+    <thead><tr><th>Observation</th><th>Trial 1</th><th>Trial 2</th><th>Trial 3</th></tr></thead>
+    <tbody>
+      <tr><td>False alarms</td><td>1</td><td>0</td><td>0</td></tr>
+      <tr><td>Misses (hit with no warning)</td><td>0</td><td>0</td><td>0</td></tr>
+      <tr><td>Late warnings (bumped the wall)</td><td>1</td><td>0</td><td>0</td></tr>
+      <tr><td>Stopped in time</td><td>No</td><td>Yes</td><td>Yes</td></tr>
+    </tbody>
+  </table></div>
+  <p>A half-open door confused him for a moment, which the numbers don't capture.</p>
+
+  <h2>What I noticed</h2>
+  <p>After the second trial he started paying attention to which way the sensor faced, and made small rotations with it, almost like a quick scan. Where he pointed it shaped what he could learn from the beeps. I had thought of the alert as something the device does for the wearer, but he was doing part of the work himself. The improvement across trials came from him adapting as much as from my adjustments.</p>
+  <p>That observation fed directly into my interest in human and machine co-adaptation.</p>
+
+  <h2>Which error is worse</h2>
+  <p>I went in focused on false alarms, but the wall bump mattered more: an extra beep is annoying, and a late one means hitting the wall. I would raise the lowest dial setting so the warning can never start too close, even at the cost of a few more false alarms.</p>
+
+  <h2>Next version</h2>
+  <ul>
+    <li>Move the sensor from the wrist to the back of the hand, built into a glove, so it faces where the wearer is reaching and can be aimed on purpose.</li>
+    <li>Test whether vibration alone can communicate distance as well as sound, which would make it less noticeable in public.</li>
+    <li>Give testers practice scanning a half-open doorway, and ask when the warning gave them enough time to act.</li>
+  </ul>
+
+  <div class="next-prev"><a href="what-carries-over.html">Previous: What Carries Over</a><a href="../index.html#hardware">Back to hardware</a></div>
+</div></article>
+</main>
+</body>
+</html>

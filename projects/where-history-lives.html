@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where History Lives | Abri Kruger</title>
+<meta name="description" content="A pre-registered simulation study showing learned connections can hold a system's history after its activity resets. By Abri Kruger.">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<meta name="theme-color" content="#0f2a2e">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Where History Lives | Abri Kruger">
+<meta property="og:description" content="A pre-registered simulation study showing learned connections can hold a system's history after its activity resets. By Abri Kruger.">
+<meta property="og:url" content="https://abrikruger.github.io/projects/where-history-lives.html">
+<meta property="og:image" content="https://abrikruger.github.io/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Karla:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/theme.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}]})"></script>
+</head>
+<body>
+<header class="topbar"><div class="wrap"><a class="name" href="../index.html">Abri Kruger</a><nav aria-label="Sections"><a href="../index.html#research">Research</a><a href="../index.html#modeling">Modeling</a><a href="../index.html#bci">BCI</a><a href="../index.html#ai">AI</a><a href="../index.html#hardware">Hardware</a><a href="../index.html#contact">Contact</a></nav></div></header>
+<main>
+<section class="proj-head"><div class="wrap">
+  <a class="back" href="../index.html#modeling">Back to all projects</a>
+  <h1>Where History Lives</h1>
+  <p class="sub">Learned connections hold the past after cell activity resets.</p>
+  <dl class="facts">
+    <div><dt>Type</dt><dd>Computational biology research</dd></div>
+    <div><dt>When</dt><dd>October to November 2026</dd></div>
+    <div><dt>Status</dt><dd>Simulated, with a confirmatory run</dd></div>
+    <div><dt>Tools</dt><dd>Python, NumPy, Matplotlib, pre-registered methods log</dd></div>
+  </dl>
+</div></section>
+
+<article class="article"><div class="wrap">
+  <h2>The question</h2>
+  <p>An experience changes a cell's state, the stimulus is removed, and the cell still responds differently later. I call these experience-dependent persistent states. Where does that history live: inside each cell, in the connections between cells, or both?</p>
+  <p>I deliberately avoid assuming these effects are "memory." Deciding when history-dependent persistence deserves that word is part of the question.</p>
+
+  <h2>The model</h2>
+  <p>Two coupled systems, each with a fast state, input echoes that fade, and connections that decay, renew and are reshaped by what passes through them. The framework follows Hopfield's idea that memory can be stored in couplings and recalled by settling into attractors. Every experiment was written into a methods log, with its prediction and pass or fail rule, before it ran.</p>
+  <figure class="eqfig">
+    <div class="math">\[ dA_i = \big[-k_b(A_i - b) + c\,(B_i - A_i) + s_A(t) + \eta\,h_{A,i}\big]\,dt + \sigma\,dW_t \]</div>
+    <div class="math">\[ \frac{dh_{A,i}}{dt} = -\frac{h_{A,i}}{\tau_e} + s_A(t) \qquad \frac{dc}{dt} = -\delta c + \rho(1-c) - r\,c\,\tfrac{1}{5}\textstyle\sum_i \lvert A_i - B_i \rvert \]</div>
+    <dl>
+      <dt>\(A_i, B_i\)</dt><dd>five features of each system, on \([0, 1]\), with \(B\) symmetric to \(A\)</dd>
+      <dt>\(h_{A,i}\)</dt><dd>a fading echo of past input</dd>
+      <dt>\(c\)</dt><dd>coupling between the systems: decays, renews, and is worn down by how different they are</dd>
+    </dl>
+    <figcaption>Integrated with the Euler&ndash;Maruyama method. Later versions add a learned connection matrix between features.</figcaption>
+  </figure>
+  <figure class="fig">
+    <div class="plate"><img src="../assets/fig/idea2_diagram_stores.png" alt="Diagram of three stores, state, structure and environment, each feeding into a changed response." loading="lazy"></div>
+    <figcaption>Three places history could be kept. The only way any of them shows itself is a changed response to the same probe.</figcaption>
+  </figure>
+
+  <h2>Results</h2>
+  <div class="table-scroll"><table class="results">
+    <thead><tr><th>Finding</th><th>Evidence</th></tr></thead>
+    <tbody>
+      <tr><td>A shared environment alone makes uncoupled systems look related</td><td>Dependence 0.535 against a null of 0.044, so it has to be controlled for</td></tr>
+      <tr><td>Learned connections carry history after the state has faded</td><td>Confirmatory run on new noise met the criterion at 5 of 5 delays (random sparse network) and 4 of 5 (input-gated learning)</td></tr>
+      <tr><td>The persisting response is held in the connections</td><td>Resetting all activity before the probe kept 100% of the effect</td></tr>
+      <tr><td>A changed network responds differently even when fully linear</td><td>Effect 8.08% against a null of 0.95% with both nonlinearities off</td></tr>
+      <tr><td>An active environment keeps a small, long-lasting trace</td><td>Environment effect 0.26% to 0.23%, while the systems' own effect fell from 12.45% to 3.85%</td></tr>
+      <tr><td>Core findings are robust</td><td>Six findings held across 10 random networks</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>Follow-up: paired histories and a swap test</h2>
+  <p>Two systems got the same total input on every feature, but with different partners: features 1 and 2 together in one, features 1 and 3 together in the other. Afterwards, overall connection strength matched within tolerance, but feature 1's strongest partner depended on its history.</p>
+  <ul>
+    <li>That difference gave the old partner a head start when feature 1 was cued, and a small boost to new learning of the familiar pair, about 9% of the training gain.</li>
+    <li>Swapping the two systems' connection matrices swapped their behavior. A sham swap changed nothing.</li>
+  </ul>
+
+  <h2>Reported honestly</h2>
+  <p>Several pre-registered predictions failed. Input-gated specificity fell short of its bar, and one learning comparison passed only when the two histories were pooled, which the plan had not specified in advance. These are reported alongside the successes. All results use placeholder parameters.</p>
+
+  <h2>Next</h2>
+  <ul>
+    <li>Have the model's math checked by a professor before coding the main model.</li>
+    <li>Test "self first, then network": whether history moves from an individual store into the relationships over time.</li>
+    <li>Repeat the swap test with a random base network and several network seeds.</li>
+  </ul>
+
+  <div class="next-prev"><a href="resistance-without-influence.html">Previous: Resistance Without Influence</a><a href="learn-alone-store-together.html">Next: Learn Alone, Store Together</a></div>
+</div></article>
+</main>
+</body>
+</html>

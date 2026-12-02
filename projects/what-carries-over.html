@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What Carries Over | Abri Kruger</title>
+<meta name="description" content="A pre-registered ECoG study separating kinematics, history and brain state in human finger movement. By Abri Kruger.">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<meta name="theme-color" content="#0f2a2e">
+<meta property="og:type" content="website">
+<meta property="og:title" content="What Carries Over | Abri Kruger">
+<meta property="og:description" content="A pre-registered ECoG study separating kinematics, history and brain state in human finger movement. By Abri Kruger.">
+<meta property="og:url" content="https://abrikruger.github.io/projects/what-carries-over.html">
+<meta property="og:image" content="https://abrikruger.github.io/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Karla:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/theme.js"></script>
+</head>
+<body>
+<header class="topbar"><div class="wrap"><a class="name" href="../index.html">Abri Kruger</a><nav aria-label="Sections"><a href="../index.html#research">Research</a><a href="../index.html#modeling">Modeling</a><a href="../index.html#bci">BCI</a><a href="../index.html#ai">AI</a><a href="../index.html#hardware">Hardware</a><a href="../index.html#contact">Contact</a></nav></div></header>
+<main>
+<section class="proj-head"><div class="wrap">
+  <a class="back" href="../index.html#bci">Back to all projects</a>
+  <h1>What Carries Over</h1>
+  <p class="sub">Separating movement, history and brain state in human cortex.</p>
+  <dl class="facts">
+    <div><dt>Type</dt><dd>Pre-registered neuroscience study</dd></div>
+    <div><dt>When</dt><dd>October 2026 to present</dd></div>
+    <div><dt>Status</dt><dd>Pipeline validated; awaiting pre-registration</dd></div>
+    <div><dt>Data</dt><dd>Public fingerflex ECoG library, 8 participants</dd></div>
+  </dl>
+</div></section>
+
+<article class="article"><div class="wrap">
+  <h2>The question</h2>
+  <p>"The previous movement affects the next one" is already known. My contribution is to separate what carries over. Each cortical response is split into three parts:</p>
+  <ul>
+    <li><strong>K, kinematics:</strong> the finger physically moved differently, measured by the glove.</li>
+    <li><strong>H, history:</strong> what the previous movement was, independent of the current mechanics.</li>
+    <li><strong>S, pre-movement state:</strong> brain state beforehand that K and H do not predict. This residual is the new piece.</li>
+  </ul>
+  <p>The headline measure is the unique variance each part adds on held-out data, the cross-validated &Delta;R&sup2;, rather than a p-value. The movement window is the primary test and the pre-cue window is a deliberate contrast.</p>
+
+  <h2>Pipeline</h2>
+  <div class="table-scroll"><table class="results">
+    <thead><tr><th>Step</th><th>Work</th><th>Outcome</th></tr></thead>
+    <tbody>
+      <tr><td>1 to 3</td><td>Matched packaged data to raw glove files and checked timing</td><td>All nine timing checks passed on a 40 ms grid</td></tr>
+      <tr><td>4</td><td>Built a master table of cues and eligibility</td><td>1,097 eligible cues; all eight participants meet minimums</td></tr>
+      <tr><td>5</td><td>Extracted neural and glove features</td><td>All eight complete; no clipped or flat channels</td></tr>
+      <tr><td>6</td><td>Built cross-validation folds that respect time</td><td>Leakage check passed on all 184 splits</td></tr>
+      <tr><td>7</td><td>Power analysis by simulation, using real predictors with fake outcomes</td><td>Detects a unique effect of 0.02 (97% power for the state claim) but not 0.01, so the smallest effect of interest was raised to 0.02</td></tr>
+      <tr><td>8</td><td>Ran the full analysis in test mode with planted effects</td><td>Planted effects were recovered, and the stage-two decision logic worked</td></tr>
+    </tbody>
+  </table></div>
+  <figure class="fig">
+    <div class="plate"><img src="../assets/fig/fingerflex_power.png" alt="Two line charts of detection rate against planted effect size. For the pre-movement state claim, the primary design detects a 0.02 effect 97% of the time; for movement history, the lean history model reaches 94%." loading="lazy"></div>
+    <figcaption>Power by simulation. Planted effects of 0.02 are detected in 97% of runs for the state claim under the primary design, but 0.01 effects are not reliably detected, so 0.02 became the smallest effect of interest.</figcaption>
+  </figure>
+  <p>The pre-movement state measure has modest split-half reliability (0.31). That will be reported, so a small effect can be read correctly.</p>
+
+  <h2>Safeguards</h2>
+  <ul>
+    <li>All filters are causal. Session drift is removed first.</li>
+    <li>Previous-trial beta rebound is included as a covariate, and trials where a finger is still moving are flagged.</li>
+    <li>Permutations preserve time structure, and results are evaluated on held-out blocks.</li>
+    <li>The test is group-level across participants, with a numeric null threshold set in advance.</li>
+    <li>The real outcomes have not been looked at, and stay unseen until the pre-registration is filed.</li>
+  </ul>
+
+  <h2>Next</h2>
+  <p>File the pre-registration, then run the confirmatory analysis once. If a beta remainder appears, stage two moves to an EEG and EMG dataset to study how the cortical trace couples to real muscle effort.</p>
+
+  <div class="next-prev"><a href="same-movement-different-past.html">Previous: Same Movement, Different Past</a><a href="echoband.html">Next: EchoBand</a></div>
+</div></article>
+</main>
+</body>
+</html>

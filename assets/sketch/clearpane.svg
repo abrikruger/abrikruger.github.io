@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" role="img" aria-label="Clearpane concept sketch: a glass slate that is clear when off and a private screen when on.">
+<defs>
+  <pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse">
+    <path d="M16 0H0V16" fill="none" stroke="#dbe7e3" stroke-width="0.8"/>
+  </pattern>
+  <filter id="pencil" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="2.6" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+</defs>
+<rect width="400" height="260" fill="#fbfcfb"/>
+<rect width="400" height="260" fill="url(#grid)"/>
+<g filter="url(#pencil)" fill="none" stroke="#33413e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<rect x="40" y="80" width="140" height="150" rx="10"/>
+<path d="M60 110 L90 140 M60 150 L110 200 M120 100 L160 140" stroke-width="1.2" stroke-dasharray="3 5"/>
+<rect x="220" y="80" width="140" height="150" rx="10"/>
+<path d="M236 104 L344 104 M236 122 L330 122 M236 140 L340 140 M236 158 L310 158" stroke="#285d8a" stroke-width="1.6"/>
+<path d="M246 196 C266 184 286 210 306 192" stroke="#1f6b55"/>
+<path d="M320 206 L346 178 L352 184 L326 212 Z"/>
+<path d="M290 230 L262 256 M290 230 L318 256" stroke-dasharray="4 4" stroke="#1f6b55"/>
+<text x="24" y="40" text-anchor="start" stroke="none" fill="#33413e" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="17">Clearpane</text>
+<text x="24" y="60" text-anchor="start" stroke="none" fill="#1f6b55" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="13">private screen for writing reports</text>
+<text x="110" y="250" text-anchor="middle" stroke="none" fill="#33413e" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="13">off: plain glass</text>
+<text x="290" y="74" text-anchor="middle" stroke="none" fill="#285d8a" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="13">on: a pen screen</text>
+<text x="392" y="250" text-anchor="end" stroke="none" fill="#1f6b55" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="13">narrow view</text>
+</g>
+</svg>

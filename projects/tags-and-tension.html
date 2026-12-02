@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tags and Tension | Abri Kruger</title>
+<meta name="description" content="Is cellular memory two separate processes, chromatin tags and mechanical structure? A research plan by Abri Kruger.">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<meta name="theme-color" content="#0f2a2e">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Tags and Tension | Abri Kruger">
+<meta property="og:description" content="Is cellular memory two separate processes, chromatin tags and mechanical structure? A research plan by Abri Kruger.">
+<meta property="og:url" content="https://abrikruger.github.io/projects/tags-and-tension.html">
+<meta property="og:image" content="https://abrikruger.github.io/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Karla:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/theme.js"></script>
+</head>
+<body>
+<header class="topbar"><div class="wrap"><a class="name" href="../index.html">Abri Kruger</a><nav aria-label="Sections"><a href="../index.html#research">Research</a><a href="../index.html#modeling">Modeling</a><a href="../index.html#bci">BCI</a><a href="../index.html#ai">AI</a><a href="../index.html#hardware">Hardware</a><a href="../index.html#contact">Contact</a></nav></div></header>
+<main>
+<section class="proj-head"><div class="wrap">
+  <a class="back" href="../index.html#research">Back to all projects</a>
+  <h1>Tags and Tension</h1>
+  <p class="sub">Is cellular memory two separate processes: chromatin tags and mechanical structure?</p>
+  <dl class="facts">
+    <div><dt>Type</dt><dd>Independent research plan</dd></div>
+    <div><dt>When</dt><dd>November 2026</dd></div>
+    <div><dt>Status</dt><dd>Design stage</dd></div>
+    <div><dt>Builds on</dt><dd>Resistance Without Influence, Memory as a Carved Path</dd></div>
+  </dl>
+</div></section>
+
+<article class="article"><div class="wrap">
+  <h2>Why I started asking</h2>
+  <p>In studies of skeletal muscle memory, people who kept their epigenetic tags regained muscle fastest after a break. People without the tags still regained it faster than they built it the first time, just not as fast. If the tags were the whole story, that second group should have started from scratch.</p>
+  <p>My reading: tags and mechanics stack. The non-tag part could be structural, such as the extra nuclei muscle fibers seem to keep after they shrink, or a stiffer, reorganized matrix.</p>
+
+  <h2>The idea</h2>
+  <ul>
+    <li><strong>Memory = tags + mechanical memory.</strong> Past experience changes how signals are read because it changes the path they take through the cell.</li>
+    <li><strong>Graded, not a switch.</strong> Each process contributes a share, and mechanics may be enough on its own to produce an effect.</li>
+    <li><strong>An overwrite threshold.</strong> A living system constantly corrects small disturbances. Only a change big or long enough to beat that correction sticks, which in dynamical-systems terms is a reshaped attractor landscape with hysteresis.</li>
+    <li><strong>Memory as reshaping.</strong> The cell is not replaying a stored response. Its pathways have changed, so the response is simply different now.</li>
+  </ul>
+
+  <h2>What is new</h2>
+  <p>Mechanical memory in cells is established. Most work treats it as one chain, with epigenetic regulation as the key step. The open question I am targeting is quantitative:</p>
+  <ul>
+    <li>How much memory survives when the tags are removed?</li>
+    <li>Can timing separate the two, if tags and mechanics fade at different speeds?</li>
+    <li>When is mechanics alone enough?</li>
+  </ul>
+  <p class="callout">The hard part is that the two are coupled: stress changes chromatin, and chromatin changes how stiff the nucleus is. The design has to pull them apart deliberately.</p>
+
+  <h2>How I would test it</h2>
+  <h3>In simulation</h3>
+  <ul>
+    <li>Give each model cell two memory variables: a tag state and a mechanical state, such as tension or stiffness, that relaxes slowly and feeds back on how signals are read.</li>
+    <li>Run a 2 &times; 2 design: tags on or off, crossed with mechanics on or off.</li>
+    <li>Prime, rest, then re-expose. Measure how much easier the second response is: a lower trigger threshold, a faster switch, or less input needed.</li>
+    <li>Key prediction: the second exposure needs less to get through even with tags blocked.</li>
+  </ul>
+  <h3>Timing</h3>
+  <ul>
+    <li>Sweep the delay between priming and testing. A fast drop followed by a slow tail would show which process holds the memory when.</li>
+    <li>Give the same total stimulus at once or in spaced pulses, and ask whether spacing carves a deeper path, and in which process.</li>
+  </ul>
+  <h3>In the lab</h3>
+  <ul>
+    <li>Grow cells on a stiff gel, then move them to a soft one.</li>
+    <li>Block tags with a methylation inhibitor, or release mechanical tension with a drug that relaxes the cytoskeleton. Whichever erases more memory carries more of it.</li>
+    <li>Use slime mold as a living test of path-making: its tubes thicken where flow has passed. Does a second exposure travel faster along old routes?</li>
+  </ul>
+
+  <h2>Why it matters</h2>
+  <ul>
+    <li><strong>Medicine:</strong> stuck cell states, as in fibrosis and some cancers, might be treated by changing the mechanical environment, not only with drugs that target tags.</li>
+    <li><strong>Regeneration:</strong> culture surfaces could avoid unwanted memory, or lock in a cell type on purpose.</li>
+    <li><strong>Rehabilitation:</strong> it would explain why retraining is faster, and guide recovery that protects structural memory.</li>
+    <li><strong>Transplants:</strong> tissues could match on tags but differ in mechanical history.</li>
+  </ul>
+
+  <h2>Next steps</h2>
+  <ol>
+    <li>Re-check the muscle memory evidence in detail.</li>
+    <li>Reproduce the closest existing model of mechanotransduction with epigenetic feedback.</li>
+    <li>Decide whether to extend it or build an original two-variable model, then review the math with a professor.</li>
+  </ol>
+
+  <div class="next-prev"><a href="../index.html#research">Back to all projects</a><a href="rigidity-and-integration.html">Next: Rigidity and Integration</a></div>
+</div></article>
+</main>
+</body>
+</html>

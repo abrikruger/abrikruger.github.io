@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resistance Without Influence | Abri Kruger</title>
+<meta name="description" content="A computational study of how hidden memory changes a tissue graft's resistance and influence. By Abri Kruger.">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<meta name="theme-color" content="#0f2a2e">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Resistance Without Influence | Abri Kruger">
+<meta property="og:description" content="A computational study of how hidden memory changes a tissue graft's resistance and influence. By Abri Kruger.">
+<meta property="og:url" content="https://abrikruger.github.io/projects/resistance-without-influence.html">
+<meta property="og:image" content="https://abrikruger.github.io/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Karla:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/theme.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}]})"></script>
+</head>
+<body>
+<header class="topbar"><div class="wrap"><a class="name" href="../index.html">Abri Kruger</a><nav aria-label="Sections"><a href="../index.html#research">Research</a><a href="../index.html#modeling">Modeling</a><a href="../index.html#bci">BCI</a><a href="../index.html#ai">AI</a><a href="../index.html#hardware">Hardware</a><a href="../index.html#contact">Contact</a></nav></div></header>
+<main>
+<section class="proj-head"><div class="wrap">
+  <a class="back" href="../index.html#modeling">Back to all projects</a>
+  <h1>Resistance Without Influence</h1>
+  <p class="sub">Hidden memory makes tissue grafts harder to change, but not better at changing their neighbors.</p>
+  <dl class="facts">
+    <div><dt>Type</dt><dd>Computational biology study</dd></div>
+    <div><dt>When</dt><dd>October to November 2026</dd></div>
+    <div><dt>Status</dt><dd>13 model versions, revised with a professor's feedback</dd></div>
+    <div><dt>Tools</dt><dd>Python, NumPy, Matplotlib</dd></div>
+  </dl>
+</div></section>
+
+<article class="article"><div class="wrap">
+  <h2>The question</h2>
+  <p>Two groups of cells can carry identical tags and show identical behavior, but hold different internal memory because of how they formed. When one is grafted into the other, does that hidden history change the outcome? And does memory that helps a group resist change also help it convert its neighbors?</p>
+
+  <h2>The model</h2>
+  <p>A 20 &times; 20 periodic grid of cells. Each cell has a reading state \(r\) with two stable values, host and graft, and is pulled toward the average of its four neighbors. A small tilt \(\theta\) favors one state, so I can choose who should win. Each cell also carries hidden consolidation \(c\), which builds while it stays settled and slows how fast it can change.</p>
+  <figure class="eqfig">
+    <div class="math">\[ r_{t+1} = r_t + \frac{-0.05\,a\,V'(r_t) + \theta + k\,(\langle r \rangle_{\text{nbr}} - r_t)}{1 + c_t} + \xi_t \]</div>
+    <div class="math">\[ V'(r) = 4\,(r - r_L)(r - r_H)(r - r_M) \qquad c_{t+1} = \max\!\big(c_t + g\,s_t - d\,(1 - s_t)\,c_t,\ 0\big) \]</div>
+    <dl>
+      <dt>\(V'(r)\)</dt><dd>a double well with two stable states, host (\(r_L = 0.7\)) and graft (\(r_H = 1.3\))</dd>
+      <dt>\(k\,(\langle r \rangle_{\text{nbr}} - r)\)</dt><dd>pull toward the mean of the four neighbors</dd>
+      <dt>\(c\)</dt><dd>consolidation; grows while a cell stays near its own slow running average (\(s_t\) near 1), decays otherwise</dd>
+      <dt>\(\xi_t\)</dt><dd>Gaussian noise</dd>
+    </dl>
+    <figcaption>Nothing in the rules refers to age. Old groups simply developed longer.</figcaption>
+  </figure>
+  <p>A second version replaces \(1/(1+c)\) with a chromatin-style mark that pushes each cell back toward the state it held before. All equations are on <a href="models.html#tissue">the models page</a>.</p>
+
+  <h2>Results</h2>
+  <figure class="fig">
+    <div class="plate"><img src="../assets/fig/tags_same_tags.png" alt="Bar chart of steps to absorption for grafts with the same tags and current state but different histories: young, long native, converted with long or short prior, converted 1,500 steps after, and turbulent." loading="lazy"></div>
+    <figcaption>Same tags and same current state, different histories. Long stable time built memory and slowed absorption; a long but turbulent history did not.</figcaption>
+  </figure>
+  <div class="table-scroll"><table class="results">
+    <thead><tr><th>Finding</th><th>Evidence</th></tr></thead>
+    <tbody>
+      <tr><td>Matched grafts with older memory resist longer</td><td>Absorbed in 897 vs 665 steps, about 35% slower (n = 20 each)</td></tr>
+      <tr><td>The hidden memory is the cause</td><td>Moving only the hidden memory moved the outcome: a young-looking graft with old memory lasted 898 steps, close to a truly old one (899). Erasing it dropped to 418.</td></tr>
+      <tr><td>Only the losing side's memory matters</td><td>An old graft resisted absorption about 35% longer but took over no faster. An old host resisted takeover about 40% longer but absorbed no faster. Held in four setups and six sensitivity variations, and the host result was predicted in writing first.</td></tr>
+      <tr><td>A simple theory explains it</td><td>A front-speed estimate, time proportional to 1 + c of the losing side, matched frozen-memory runs within 2%.</td></tr>
+      <tr><td>Chromatin-style memory changes the answer</td><td>Much stronger protection: some old grafts were still undecided after 8,000 steps. It also gave a modest converting edge, up to 17% faster takeover (n = 60).</td></tr>
+      <tr><td>Timing of delivery matters</td><td>Graft pieces delivered close together support each other. Pieces delivered far apart are absorbed one by one.</td></tr>
+    </tbody>
+  </table></div>
+  <figure class="fig">
+    <div class="plate"><img src="../assets/fig/tags_chromatin.png" alt="Line chart of steps to takeover against mark strength for young and old grafts, showing old grafts take over faster as mark strength increases, up to 17%." loading="lazy"></div>
+    <figcaption>When memory reshapes a cell's preferred state, history gives a modest converting edge.</figcaption>
+  </figure>
+
+  <h2>What it shows</h2>
+  <p>A model-based distinction between resistance to change and influence over neighboring tissue, and evidence that the distinction depends on whether memory acts on the rate of change or on the landscape of preferred states. If real tissues behave this way, a donor tissue's history could affect how long it keeps its identity after transplantation, separately from tag matching.</p>
+
+  <h2>Limits</h2>
+  <ul>
+    <li>A simplified model with placeholder parameters, not real tissue. These are hypotheses to test.</li>
+    <li>In the main version, slower change for consolidated cells is built in, so resistance itself is an assumption. The finding is how it plays out across a coupled tissue.</li>
+    <li>The theory covers flat boundaries without noise.</li>
+  </ul>
+
+  <h2>Next</h2>
+  <ul>
+    <li>Combine rate-type and chromatin-type memory in one model.</li>
+    <li>Add cell turnover at rates taken from real tissues.</li>
+    <li>Find a lab system with two stable states and neighbor coupling, such as synthetic toggle switches, to test it.</li>
+    <li>Extend into <a href="rigidity-and-integration.html">Rigidity and Integration</a>.</li>
+  </ul>
+
+  <div class="next-prev"><a href="rigidity-and-integration.html">Previous: Rigidity and Integration</a><a href="where-history-lives.html">Next: Where History Lives</a></div>
+</div></article>
+</main>
+</body>
+</html>

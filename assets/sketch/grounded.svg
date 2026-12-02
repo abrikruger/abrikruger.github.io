@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" role="img" aria-label="Grounded concept sketch: a lap board with magnetic keys and a fingertip cap, with an electromagnet pushing back on each keypress.">
+<defs>
+  <pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse">
+    <path d="M16 0H0V16" fill="none" stroke="#dbe7e3" stroke-width="0.8"/>
+  </pattern>
+  <filter id="pencil" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="2.6" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+</defs>
+<rect width="400" height="260" fill="#fbfcfb"/>
+<rect width="400" height="260" fill="url(#grid)"/>
+<g filter="url(#pencil)" fill="none" stroke="#33413e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M40 190 L300 190 L360 130 L110 130 Z"/>
+<path d="M40 190 L40 204 L300 204 L360 144 L360 130"/>
+<path d="M96 142 l26 0 l-4 8 l-26 0 z" stroke-width="1.4"/>
+<path d="M90 154 l26 0 l-4 8 l-26 0 z" stroke-width="1.4"/>
+<path d="M84 166 l26 0 l-4 8 l-26 0 z" stroke-width="1.4"/>
+<path d="M78 178 l26 0 l-4 8 l-26 0 z" stroke-width="1.4"/>
+<path d="M132 142 l26 0 l-4 8 l-26 0 z" stroke-width="1.4"/>
+<path d="M126 154 l26 0 l-4 8 l-26 0 z" stroke-width="1.4"/>
+<path d="M120 166 l26 0 l-4 8 l-26 0 z" stroke-width="1.4"/>
+<path d="M114 178 l26 0 l-4 8 l-26 0 z" stroke-width="1.4"/>
+<path d="M168 142 l26 0 l-4 8 l-26 0 z" stroke-width="1.4"/>
+<path d="M162 154 l26 0 l-4 8 l-26 0 z" stroke-width="1.4"/>
+<path d="M156 166 l26 0 l-4 8 l-26 0 z" stroke-width="1.4"/>
+<path d="M150 178 l26 0 l-4 8 l-26 0 z" stroke-width="1.4"/>
+<path d="M204 142 l26 0 l-4 8 l-26 0 z" stroke-width="1.4"/>
+<path d="M198 154 l26 0 l-4 8 l-26 0 z" stroke-width="1.4"/>
+<path d="M192 166 l26 0 l-4 8 l-26 0 z" stroke-width="1.4"/>
+<path d="M186 178 l26 0 l-4 8 l-26 0 z" stroke-width="1.4"/>
+<path d="M240 142 l26 0 l-4 8 l-26 0 z" stroke-width="1.4"/>
+<path d="M234 154 l26 0 l-4 8 l-26 0 z" stroke-width="1.4"/>
+<path d="M228 166 l26 0 l-4 8 l-26 0 z" stroke-width="1.4"/>
+<path d="M222 178 l26 0 l-4 8 l-26 0 z" stroke-width="1.4"/>
+<path d="M276 142 l26 0 l-4 8 l-26 0 z" stroke-width="1.4"/>
+<path d="M270 154 l26 0 l-4 8 l-26 0 z" stroke-width="1.4"/>
+<path d="M264 166 l26 0 l-4 8 l-26 0 z" stroke-width="1.4"/>
+<path d="M258 178 l26 0 l-4 8 l-26 0 z" stroke-width="1.4"/>
+<path d="M196 40 C196 70 196 86 200 98 C206 110 222 110 226 98 C230 86 230 70 230 40"/>
+<path d="M198 88 C204 100 222 100 228 88" stroke="#1f6b55" stroke-width="3"/>
+<path d="M206 108 C196 120 200 132 210 138" stroke="#285d8a" stroke-dasharray="4 4"/>
+<path d="M220 108 C230 120 226 132 216 138" stroke="#285d8a" stroke-dasharray="4 4"/>
+<path d="M196 214 q6 -8 12 0 q6 8 12 0 q6 -8 12 0" stroke="#285d8a"/>
+<text x="24" y="40" text-anchor="start" stroke="none" fill="#33413e" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="17">Grounded</text>
+<text x="24" y="60" text-anchor="start" stroke="none" fill="#1f6b55" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="13">each key lands with a real click</text>
+<text x="246" y="70" text-anchor="start" stroke="none" fill="#33413e" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="13">fingertip magnet</text>
+<path d="M228 90 L244 74" stroke-width="1.2" stroke-dasharray="1 4"/>
+<text x="390" y="240" text-anchor="end" stroke="none" fill="#285d8a" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="13">electromagnet pushes back</text>
+<path d="M234 216 L250 230" stroke-width="1.2" stroke-dasharray="1 4"/>
+<text x="20" y="236" text-anchor="start" stroke="none" fill="#33413e" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="13">Hall sensors track each finger</text>
+</g>
+</svg>

@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Same Movement, Different Past | Abri Kruger</title>
+<meta name="description" content="ECoG hand-gesture decoding and movement-history analysis from the BR41N.IO BCI hackathon. By Abri Kruger.">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<meta name="theme-color" content="#0f2a2e">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Same Movement, Different Past | Abri Kruger">
+<meta property="og:description" content="ECoG hand-gesture decoding and movement-history analysis from the BR41N.IO BCI hackathon. By Abri Kruger.">
+<meta property="og:url" content="https://abrikruger.github.io/projects/same-movement-different-past.html">
+<meta property="og:image" content="https://abrikruger.github.io/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Karla:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/theme.js"></script>
+</head>
+<body>
+<header class="topbar"><div class="wrap"><a class="name" href="../index.html">Abri Kruger</a><nav aria-label="Sections"><a href="../index.html#research">Research</a><a href="../index.html#modeling">Modeling</a><a href="../index.html#bci">BCI</a><a href="../index.html#ai">AI</a><a href="../index.html#hardware">Hardware</a><a href="../index.html#contact">Contact</a></nav></div></header>
+<main>
+<section class="proj-head"><div class="wrap">
+  <a class="back" href="../index.html#bci">Back to all projects</a>
+  <h1>Same Movement, Different Past</h1>
+  <p class="sub">The brain remembers that you moved. The hand remembers which gesture.</p>
+  <dl class="facts">
+    <div><dt>Event</dt><dd>BR41N.IO BCI hackathon, October 2026, 24 hours</dd></div>
+    <div><dt>Team</dt><dd>Team of four</dd></div>
+    <div><dt>My part</dt><dd>The gesture decoder and the memory analysis</dd></div>
+    <div><dt>Tools</dt><dd>Python, NumPy, SciPy, scikit-learn, MATLAB</dd></div>
+  </dl>
+</div></section>
+
+<article class="article"><div class="wrap">
+  <h2>The question</h2>
+  <p>Decoders can classify hand gestures from cortex, but where does each piece of information sit? I wanted to know whether the quiet brain before a movement still carries a trace of what the hand just did, and whether that trace could help with the hardest pair to tell apart, fist and peace sign.</p>
+
+  <h2>Data</h2>
+  <p>One participant's electrocorticography (ECoG): 60 channels at 1,200 Hz, plus a five-channel data glove. 90 trials, 30 each of fist, peace sign and open hand.</p>
+
+  <h2>What I built</h2>
+  <ul>
+    <li><strong>The decoder.</strong> High-gamma power (50 to 300 Hz) as features and a shrinkage LDA classifier, with cross-validation: 93.3% three-class accuracy.</li>
+    <li><strong>The memory analysis.</strong> I tested whether the pre-movement baseline carries movement history, then reran every claim with causal, forward-only filters so no future signal could leak backward.</li>
+    <li><strong>Controls.</strong> I used the glove to control for leftover finger posture, and permutation nulls matched to each test.</li>
+  </ul>
+
+  <h2>Results</h2>
+  <figure class="fig">
+    <div class="plate"><img src="../assets/fig/ecog_baseline.png" alt="Three panels: decoding accuracy of the previous gesture over time for ECoG and glove, motor beta power after each gesture type, and pre-cue beta compared between conditions." loading="lazy"></div>
+    <figcaption>The glove keeps the previous gesture long after the cortex has lost it, while resting beta keeps a coarse trace.</figcaption>
+  </figure>
+  <div class="table-scroll"><table class="results">
+    <thead><tr><th>Where</th><th>Finding</th></tr></thead>
+    <tbody>
+      <tr><td>Cortex: coarse history</td><td>After a movement, resting motor beta was 1.35 dB higher (p = 0.008), and this survived controlling for posture (p = 0.02). "Did you just move?" decoded at 70% balanced accuracy (p = 0.005).</td></tr>
+      <tr><td>Hand: fine identity</td><td>Which gesture came last decoded at only 57% from the brain, at chance, but 98% from the glove. The fine identity sits in leftover hand posture.</td></tr>
+      <tr><td>Timing: carryover</td><td>A movement right after another gave a smaller cortical response (&minus;0.37 dB, p = 0.002) with no change in reaction time, consistent with known repetition suppression.</td></tr>
+      <tr><td>Phase</td><td>Closing and opening a gesture use mostly different codes (about a 10-point transfer gap, p &le; 0.003), with a small shared component at movement onset.</td></tr>
+    </tbody>
+  </table></div>
+  <figure class="fig">
+    <div class="plate"><img src="../assets/fig/ecog_carryover.png" alt="Carryover analysis comparing cortical response size for movements made right after another movement." loading="lazy"></div>
+    <figcaption>Carryover: a movement made right after another produces a smaller cortical response.</figcaption>
+  </figure>
+
+  <h2>Null results, reported as such</h2>
+  <ul>
+    <li>Adding the coarse history feature to the decoder did not reduce errors (5.00 vs 5.05 on average). The criterion was set before running.</li>
+    <li>An early claim that ECoG predicts later finger movement did not hold up under causal filtering.</li>
+  </ul>
+
+  <h2>Takeaway</h2>
+  <p>Gesture evidence, recent movement history and movement timing are separable parts of the recording. History is real but coarse, so on its own it does not improve decoding. That raised the question I took into <a href="what-carries-over.html">What Carries Over</a>.</p>
+
+  <div class="next-prev"><a href="learn-alone-store-together.html">Previous: Learn Alone, Store Together</a><a href="what-carries-over.html">Next: What Carries Over</a></div>
+</div></article>
+</main>
+</body>
+</html>

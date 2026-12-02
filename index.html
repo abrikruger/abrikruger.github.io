@@ -1,0 +1,525 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Abri Kruger</title>
+<meta name="description" content="Abri Kruger: computational researcher modeling the dynamics of cells, tissues and brains, and how a biological system's history shapes the way it signals, adapts and functions.">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="theme-color" content="#0f2a2e">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Abri Kruger">
+<meta property="og:description" content="Abri Kruger: computational researcher modeling the dynamics of cells, tissues and brains, and how a biological system's history shapes the way it signals, adapts and functions.">
+<meta property="og:url" content="https://abrikruger.github.io/">
+<meta property="og:image" content="https://abrikruger.github.io/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Karla:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/theme.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}]})"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="name" href="#top">Abri Kruger</a>
+    <nav aria-label="Sections">
+      <a href="#research">Research</a>
+      <a href="#modeling">Modeling</a>
+      <a href="#bci">BCI</a>
+      <a href="#ai">AI</a>
+      <a href="#hardware">Hardware</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- Hero -->
+<section class="hero">
+  <div class="wrap grid">
+    <div>
+      <h1>Abri Kruger</h1>
+      <p class="role">Computational researcher modeling the dynamics of cells, tissues and brains.</p>
+      <p class="question">How does a biological system's history shape the way it signals, adapts and functions?</p>
+      <div class="contact">
+        <a href="mailto:alk6125@rit.edu">alk6125@rit.edu</a>
+                <a href="https://github.com/abrikruger">GitHub</a>
+        <span class="soft">M.S. Human-Computer Interaction, RIT</span>
+      </div>
+    </div>
+    <figure>
+      <svg class="traj" viewBox="0 0 520 300" role="img" aria-labelledby="traj-title">
+        <title id="traj-title">Two systems with different pasts reach the same present state, then respond differently.</title>
+        <line class="axis" x1="260" y1="20" x2="260" y2="280" stroke-dasharray="3 5"/>
+        <path class="bio draw" d="M 20 62 C 120 62, 180 150, 260 150 C 340 150, 400 64, 500 52"/>
+        <path class="mech draw late" d="M 20 238 C 120 238, 180 150, 260 150 C 340 150, 400 236, 500 248"/>
+        <circle class="now" cx="260" cy="150" r="5"/>
+        <text x="20" y="40">different past</text>
+        <text x="272" y="140">same present</text>
+        <text x="500" y="285" text-anchor="end">different future</text>
+      </svg>
+      <figcaption>Two systems can look identical today and still respond differently tomorrow, because of how they got there. That idea runs through every project below.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- Selected results -->
+<section class="block" id="results">
+  <div class="wrap">
+    <div class="block-head">
+      <h2>Selected results</h2>
+      <p>Figures from my own simulations and brain-data analyses. Each links to the full project.</p>
+    </div>
+    <div class="gallery">
+      <a href="projects/resistance-without-influence.html">
+        <div class="thumb"><img src="assets/fig/graft_tissue.png" alt="Schematic of a graft in a model tissue and its two possible outcomes, the host absorbing the graft or the graft taking over." loading="lazy"></div>
+        <h3>Resistance Without Influence</h3>
+        <p>Grafts with older hidden memory resisted absorption 35% longer, but were no better at taking over.</p>
+        <p class="kind mech">Modeling</p>
+      </a>
+      <a href="projects/learn-alone-store-together.html">
+        <div class="thumb"><img src="assets/fig/block_main.png" alt="Bar chart: only Model B keeps the stored state when coupling is blocked late." loading="lazy"></div>
+        <h3>Learn Alone, Store Together</h3>
+        <p>Cells learn locally, but need coupling to keep the change.</p>
+        <p class="kind bio">Modeling</p>
+      </a>
+      <a href="projects/where-history-lives.html">
+        <div class="thumb"><img src="assets/fig/idea2_diagram_stores.png" alt="Diagram of three stores of history, state, structure and environment, feeding a changed response." loading="lazy"></div>
+        <h3>Where History Lives</h3>
+        <p>Resetting all activity kept 100% of the effect.</p>
+        <p class="kind bio">Modeling</p>
+      </a>
+      <a href="projects/same-movement-different-past.html">
+        <div class="thumb"><img src="assets/fig/ecog_baseline.png" alt="Decoding accuracy of the previous gesture from ECoG and glove, and pre-cue beta power." loading="lazy"></div>
+        <h3>Same Movement, Different Past</h3>
+        <p>An ECoG gesture decoder, and the brain's trace of the last movement.</p>
+        <p class="kind mech">BCI</p>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Current directions -->
+<section class="block" id="research">
+  <div class="wrap">
+    <div class="block-head">
+      <h2>Current research</h2>
+      <p>Two directions I am developing now. Both ask how much of a living system's behavior can be explained by its mechanics, and how much by its biochemistry.</p>
+    </div>
+    <div class="directions">
+      <article class="direction">
+        <h3><a href="projects/tags-and-tension.html">Tags and Tension</a></h3>
+        <p class="sub">Is cellular memory two separate processes: chromatin tags and mechanical structure?</p>
+        <ul>
+          <li>Muscle regains strength faster after detraining, even when epigenetic tags are gone. Something besides the tags is holding the history.</li>
+          <li>Proposal: memory is tags plus mechanical memory. The two stack, and they likely fade at different speeds.</li>
+          <li>Most work treats mechanics and tags as one chain. I want to measure how much memory survives when the tags are removed, and whether timing can separate them.</li>
+        </ul>
+        <p class="status">Design stage. Model and experiment planned.</p>
+        <a href="projects/tags-and-tension.html">Read the plan</a>
+      </article>
+      <article class="direction mech">
+        <h3><a href="projects/rigidity-and-integration.html">Rigidity and Integration</a></h3>
+        <p class="sub">Could how rigid a tissue is, and how deep its memory runs, decide how well it integrates?</p>
+        <ul>
+          <li>In my tissue model, grafts with older memory held out 35% longer before being absorbed. Deep memory behaved like rigidity.</li>
+          <li>Near a rigidity threshold, small structural changes produce large changes in stiffness, so rigidity may be something we can tune.</li>
+          <li>Applications: limb and organ transplants, synthetic organs, and implants, where stiffness mismatch causes scarring.</li>
+        </ul>
+        <p class="status">Hypothesis stage. Builds on a completed model.</p>
+        <a href="projects/rigidity-and-integration.html">Read the plan</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- Systems map -->
+<section class="block" id="systems">
+  <div class="wrap">
+    <div class="block-head">
+      <h2>Questions across scales</h2>
+      <p>Each level of a living system raises its own version of the same problem: how a past experience changes what happens next.</p>
+    </div>
+    <ol class="scales">
+      <li>
+        <span class="scale">Cell</span>
+        <span class="holds">In skeletal muscle and stem cells, how much of cellular memory is epigenetic, and how much is mechanical?</span>
+        <a href="projects/tags-and-tension.html">Tags and Tension</a>
+        <a href="#carved-path">Memory as a Carved Path</a>
+      </li>
+      <li>
+        <span class="scale">Cell group</span>
+        <span class="holds">In gap-junction-coupled cells, when is a change stored, and is it held by the cells or by their coupling?</span>
+        <a href="projects/learn-alone-store-together.html">Learn Alone, Store Together</a>
+        <a href="projects/where-history-lives.html">Where History Lives</a>
+      </li>
+      <li class="m">
+        <span class="scale">Tissue</span>
+        <span class="holds">In grafts and transplants, does a tissue's history determine how well it integrates with its host?</span>
+        <a href="projects/resistance-without-influence.html">Resistance Without Influence</a>
+        <a href="projects/rigidity-and-integration.html">Rigidity and Integration</a>
+      </li>
+      <li class="m">
+        <span class="scale">Brain</span>
+        <span class="holds">In human motor cortex, does recent movement history change the next cortical response?</span>
+        <a href="projects/same-movement-different-past.html">Same Movement, Different Past</a>
+        <a href="projects/what-carries-over.html">What Carries Over</a>
+      </li>
+      <li class="m">
+        <span class="scale">Person and device</span>
+        <span class="holds">In prosthetics and assistive devices, how do people and adaptive machines learn to work together?</span>
+        <a href="#two-learners">Two Learners, One Loop</a>
+        <a href="#aidapt">AIDAPT</a>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- Disciplines -->
+<section class="block" id="disciplines">
+  <div class="wrap">
+    <p class="unite">My work unites ideas across disciplines to model how a biological system's history shapes the way it signals, adapts and functions.</p>
+    <div class="fields">
+      <div class="field"><h3>Dynamical systems</h3><p>Signaling dynamics, attractors and thresholds, hysteresis, coupled ODE and stochastic models, coupling matrices, decay constants and half-lives</p></div>
+      <div class="field"><h3>Computation</h3><p>Stochastic simulation, machine-learning classifiers (shrinkage LDA), cross-validation and leakage control, signal processing, pre-registered analysis pipelines</p></div>
+      <div class="field"><h3>Biology</h3><p>Skeletal muscle memory, intervertebral disc cell signaling, membrane voltage and gap-junction coupling, chromatin and epigenetic memory, transplant and tissue integration, synthetic organs</p></div>
+      <div class="field"><h3>Physics</h3><p>Soft and active matter, rigidity percolation, hysteresis, bioelectric signaling, limits on weak-field signaling</p></div>
+      <div class="field"><h3>Biochemistry</h3><p>Connexin gap junctions (Cx43, Cx45), TRPC6 channels, YAP/TAZ mechanosensing, miR-155, IL-1&beta; and TNF-&alpha; signaling, pharmacokinetic compartment models, drug chirality</p></div>
+      <div class="field"><h3>Neuroscience</h3><p>Attractor networks, memory engrams, circuit variability, motor cortex dynamics, EEG, ECoG and EMG</p></div>
+    </div>
+    <p class="studying">Currently studying: linear algebra and matrices, fluid mechanics, thermal physics and biophysics, quantum mechanics and quantum sensing, and neural networks and backpropagation.</p>
+  </div>
+</section>
+
+<!-- Modeling -->
+<section class="block" id="modeling">
+  <div class="wrap">
+    <div class="block-head">
+      <h2>Mathematical modeling, toward biophysics</h2>
+      <p>Each project answered one question and raised the next, moving from what cells remember to the physics of how they hold it.</p>
+    </div>
+
+    <div class="models">
+      <div class="model">
+        <h3>Tissue graft model</h3>
+        <p>Hidden consolidation \(c\) slows how fast each cell on a grid can change state.</p>
+        <div class="eq">\[ \begin{aligned} r_{t+1} &= r_t + \frac{D(r_t)}{1 + c_t} + \xi_t \\ D(r) &= -0.05\,a\,V'(r) + \theta + k\,(\langle r \rangle_{\text{nbr}} - r) \end{aligned} \]</div>
+        <a class="more" href="projects/models.html#tissue">See the full model</a>
+      </div>
+      <div class="model">
+        <h3>Learning and storage</h3>
+        <p>Storage switches on once a shared signal passes a threshold.</p>
+        <div class="eq">\[ \begin{aligned} \frac{dc_i}{dt} &= u_i(1-c_i) - \lambda c_i \\ &\quad + k\big[g(\bar c - c_i) + \beta F(S)(1-c_i)\big] \end{aligned} \]</div>
+        <a class="more" href="projects/models.html#storage">See the full model</a>
+      </div>
+      <div class="model">
+        <h3>Plastic coupling</h3>
+        <p>Coupling between two systems decays, renews and wears down with difference.</p>
+        <div class="eq">\[ \frac{dc}{dt} = -\delta c + \rho(1-c) - r\,c\,\tfrac{1}{5}\textstyle\sum_i \lvert A_i - B_i \rvert \]</div>
+        <a class="more" href="projects/models.html#plastic">See the full model</a>
+      </div>
+      <div class="model">
+        <h3>Two coupled cells</h3>
+        <p>Steady-state voltage across a gap junction, derived from Ohm's law.</p>
+        <div class="eq">\[ V_1 = \frac{I\,(g_2 + g_j)}{g_1 g_2 + g_1 g_j + g_2 g_j} \]</div>
+        <a class="more" href="projects/models.html#voltage">See the full model</a>
+      </div>
+    </div>
+
+    <div class="columns-note">
+      <div>
+        <h3>The biology</h3>
+        <ul>
+          <li>Review of 28 studies on memory in non-neural cells</li>
+          <li>Intervertebral disc system as the anchor: TRPC6, miR-155, IL-1&beta;, Cx43 gap junctions</li>
+          <li>Chromatin and epigenetic memory, bistable switches, muscle memory</li>
+          <li>Transplant integration and synthetic organs</li>
+        </ul>
+      </div>
+      <div class="mech">
+        <h3>The mechanics and physics</h3>
+        <ul>
+          <li>Cell and tissue mechanics: rigidity percolation, strain-stiffening, five network modeling methods compared</li>
+          <li>Mechanical memory in cells and in soft matter</li>
+          <li>Two-cell voltage derivation for gap-junction coupling</li>
+          <li>Physical limits on weak magnetic signaling</li>
+        </ul>
+      </div>
+    </div>
+
+    <ol class="timeline">
+      <li>
+        <div class="when">Sept 2026</div>
+        <div>
+          <p class="step-q">What counts as memory in a cell?</p>
+          <h3>What Counts as Cellular Memory?</h3>
+          <p class="sub">A review of 28 studies on how non-neural cells keep a record of experience.</p>
+          <p class="result">I built my own review framework for each paper: the stimulus, the timing, what happens when the stimulus is removed, what carries the change, simpler explanations, and how you would try to break the claim. I organized 233 open research questions from it.</p>
+          <p class="status">Complete.</p>
+        </div>
+      </li>
+      <li>
+        <div class="when">Oct 2026</div>
+        <div>
+          <p class="step-q">When does a cell group store a change?</p>
+          <h3><a href="projects/learn-alone-store-together.html">Learn Alone, Store Together</a></h3>
+          <p class="sub">Cells learn locally, but need each other to keep it.</p>
+          <p class="result">In 100 simulated coupled cells, every group learned equally even with coupling blocked. Keeping the change needed coupling in a window after the stimulus, and storage switched on suddenly once 80% of cells were stimulated.</p>
+          <p class="status">Simulated. Wet-lab version designed.</p>
+        </div>
+      </li>
+      <li>
+        <div class="when">Oct to Nov 2026</div>
+        <div>
+          <p class="step-q">Where does that history live?</p>
+          <h3><a href="projects/where-history-lives.html">Where History Lives</a></h3>
+          <p class="sub">Learned connections hold the past after cell activity resets.</p>
+          <p class="result">Resetting all activity before the test kept 100% of the effect. Swapping connection matrices between two systems swapped their behavior. Every experiment was pre-registered, and failed predictions are reported.</p>
+          <p class="status">Simulated, with a confirmatory run.</p>
+        </div>
+      </li>
+      <li>
+        <div class="when">Oct to Nov 2026</div>
+        <div>
+          <p class="step-q">What does stored history do inside a tissue?</p>
+          <h3><a href="projects/resistance-without-influence.html">Resistance Without Influence</a></h3>
+          <p class="sub">Hidden memory makes grafts harder to change, but not better at changing their neighbors.</p>
+          <p class="result">Grafts matched on tags and behavior, differing only in history, were absorbed about 35% more slowly when their memory was older. Memory that reshapes a cell's preferred state gave stronger protection and up to 17% faster takeover.</p>
+          <p class="status">13 model versions. Revised with a professor's feedback.</p>
+        </div>
+      </li>
+      <li>
+        <div class="when">Oct 2026</div>
+        <div>
+          <p class="step-q">Can structure itself remember?</p>
+          <h3>When Structure Remembers</h3>
+          <p class="sub">How cell and tissue networks bear force, and five ways to model them.</p>
+          <p class="result">A close reading of cell and tissue mechanics theory, comparing lattice, Mikado, Brownian-dynamics, beam finite-element and hybrid models. My critique: models that delete bonds at random may erase the very history I want to measure, because weak spots in real tissue may exist for a reason.</p>
+          <p class="status">Complete.</p>
+        </div>
+      </li>
+      <li id="carved-path">
+        <div class="when">Nov 2026</div>
+        <div>
+          <p class="step-q">What if the memory is the changed structure?</p>
+          <h3>Memory as a Carved Path</h3>
+          <p class="sub">Signals reshape the system they pass through, like water carving a channel.</p>
+          <p class="result">The sharpest version: reset the structure and you erase the memory. I designed a four-way reset test (structure only, tags only, both, neither) and a living test system in slime mold, whose tubes thicken where flow has passed.</p>
+          <p class="status">Idea and test design. Home slime mold experiments started.</p>
+        </div>
+      </li>
+      <li>
+        <div class="when">Oct 2026</div>
+        <div>
+          <p class="step-q">What physical limits apply?</p>
+          <h3>Below the Noise Floor</h3>
+          <p class="sub">Could a cell's history let it detect weak magnetic signals?</p>
+          <p class="result">A research plan asking what would have to be true for weak fields to change a cell's state: field strength against distance, receiver sensitivity, amplification and thermal noise, with history-dependent receivers. Candidate receivers include radical-pair chemistry, and the predictions are framed so diamond (NV-center) quantum magnetometers could test them. A null result is still useful as a physical limit.</p>
+          <p class="status">Plan complete. Simulations not yet run.</p>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- BCI -->
+<section class="block" id="bci">
+  <div class="wrap">
+    <div class="block-head">
+      <h2>Neural decoding and BCI</h2>
+      <p>The same question in human cortex: does the brain's recent past change its next response, and does a decoder need to know?</p>
+    </div>
+    <div class="rows">
+      <article class="row">
+        <div>
+          <h3><a href="projects/same-movement-different-past.html">Same Movement, Different Past</a></h3>
+          <p class="sub">The brain remembers that you moved. The hand remembers which gesture.</p>
+          <ul>
+            <li>BR41N.IO brain-computer interface hackathon, October 2026, team of four, 24 hours.</li>
+            <li>I built the gesture decoder from 60-channel ECoG: high-gamma power with shrinkage LDA, 93.3% three-class accuracy.</li>
+            <li>I ran the memory analysis: after a movement, resting motor beta was 1.35 dB higher (p = 0.008), but which gesture came last decoded at chance from the brain and at 98% from the hand's leftover posture.</li>
+          </ul>
+          <p class="status">Completed and presented to an expert jury.</p>
+        </div>
+        <figure class="fig">
+          <div class="plate"><img src="assets/fig/ecog_baseline.png" alt="Three panels: decoding accuracy of the previous gesture over time for ECoG and glove, motor beta power after each gesture type, and pre-cue beta compared between conditions." loading="lazy"></div>
+          <figcaption>The glove still knows the previous gesture long after the cortex has lost it, while resting beta power keeps a coarse trace.</figcaption>
+        </figure>
+      </article>
+      <article class="row">
+        <div>
+          <h3><a href="projects/what-carries-over.html">What Carries Over</a></h3>
+          <p class="sub">Separating movement, history and brain state in human cortex.</p>
+          <p>A pre-registered follow-up on public ECoG data from eight participants and 1,097 finger movements. Each cortical response is split into what the finger did, what came before, and the brain state beforehand. The pipeline is built and validated on simulated outcomes, and the real outcomes stay unseen until the pre-registration is filed.</p>
+          <p class="status">Pipeline validated. Awaiting pre-registration.</p>
+        </div>
+        <figure class="fig">
+          <div class="plate"><img src="assets/fig/fingerflex_power.png" alt="Power-analysis curves: detection rate against planted effect size for the brain-state and movement-history claims." loading="lazy"></div>
+          <figcaption>Power by simulation: the design reliably detects a unique effect of 0.02, so that became the smallest effect of interest.</figcaption>
+        </figure>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- AI -->
+<section class="block" id="ai">
+  <div class="wrap">
+    <div class="block-head">
+      <h2>AI and adaptive systems</h2>
+      <p>Open questions about how AI should work alongside people and biological systems that keep changing.</p>
+    </div>
+
+    <div class="question-card" id="aidapt">
+      <p class="q">How should technology guide people through high-stress moments?</p>
+      <div>
+        <h3>AIDAPT: adaptive emergency guidance</h3>
+        <p>An HCI thesis project on adaptive guidance for emergencies. Details available on request.</p>
+        <p class="status">Thesis proposal.</p>
+      </div>
+    </div>
+
+    <div class="question-card" id="two-learners">
+      <p class="q">How can a person and a machine learn to work together?</p>
+      <div>
+        <h3>Two Learners, One Loop</h3>
+        <p>On RIT's NXT Fabrics and Prosthetics team I collect EEG and EMG, analyze them in MATLAB, write Arduino code for signal detection, and help design a study of learning during prosthetic use. My research map links co-adaptive decoders to the idea that the biological side is also changing. I saw it firsthand testing EchoBand: the tester learned to scan with the sensor, so part of the improvement was the person adapting, not the device.</p>
+        <p class="status">Ongoing team work and literature framework.</p>
+      </div>
+    </div>
+
+    <div class="question-card">
+      <p class="q">What can cell memory teach machine learning, and what can machine learning teach biology?</p>
+      <div>
+        <h3>Two-Way Learning</h3>
+        <p>My cell models already use learning theory: Hopfield networks store memories in their connections. In one direction, I want to turn my own cell equations (fast local learning, slower storage through coupling, a threshold for storage) into a learning model and test it on catastrophic forgetting. In the other, ideas like consolidation and learning from shifting data become precise hypotheses about what cells would need to do. Physical learning, where networks reshape themselves under force, connects this to the mechanics work.</p>
+        <p class="status">Early idea.</p>
+      </div>
+    </div>
+
+    <div class="question-card">
+      <p class="q">How do people split their questions between generative AI and search engines?</p>
+      <div>
+        <h3>Ask or Search?</h3>
+        <p>A team interview and survey study at RIT on when people turn to AI or to search, and how they verify and trust what they find. I wrote the discussion, limitations and future work.</p>
+        <p class="status">Course study, Fall 2026.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Hardware -->
+<section class="block" id="hardware">
+  <div class="wrap">
+    <div class="block-head">
+      <h2>Hardware</h2>
+      <p>Devices I have built, planned or sketched. Most start from watching someone struggle with a tool. The drawings are concept sketches, not photos.</p>
+    </div>
+    <table class="log">
+      <thead><tr><th scope="col">Device</th><th scope="col">What it does</th><th scope="col">Status</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><a class="dev" href="projects/echoband.html">EchoBand</a><span class="what">Obstacle-alert wearable</span><img class="sketch" src="assets/sketch/echoband.svg" alt="EchoBand concept sketch" loading="lazy"></td>
+          <td><p>Beeps faster as an obstacle gets closer, with a dial that lets the wearer choose how early the warning starts. Built on a micro:bit and tested blindfolded over three trials.</p></td>
+          <td class="st built">Built and tested</td>
+        </tr>
+        <tr>
+          <td><span class="dev">StepSense</span><span class="what">Motion activity classifier</span><img class="sketch" src="assets/sketch/stepsense.svg" alt="StepSense concept sketch" loading="lazy"></td>
+          <td><p>A wrist-worn micro:bit that tells standing, walking and running apart from motion range. Thresholds were set halfway between calibration ranges, giving 28 of 30 correct (93.3%).</p></td>
+          <td class="st built">Built and tested</td>
+        </tr>
+        <tr>
+          <td><span class="dev">Grounded</span><span class="what">Magnetic haptic keyboard</span><img class="sketch" src="assets/sketch/grounded.svg" alt="Grounded concept sketch" loading="lazy"></td>
+          <td><p>A lap board and fingertip magnets that give each keypress a real sense of landing, for any display, including AR glasses. A single-key Arduino rig will compare an electromagnet with a linear resonant actuator before scaling to a grid.</p></td>
+          <td class="st planned">Prototype planned</td>
+        </tr>
+        <tr>
+          <td><span class="dev">Spotlight</span><span class="what">Choosing who you hear</span><img class="sketch" src="assets/sketch/spotlight.svg" alt="Spotlight concept sketch" loading="lazy"></td>
+          <td><p>A proposed study of how a hearing-aid wearer can pick one voice in a noisy room: facing the talker, tapping to choose, or steering by brain signals decoded from EEG.</p></td>
+          <td class="st planned">Study proposed</td>
+        </tr>
+        <tr>
+          <td><span class="dev">Third Way Hand</span><span class="what">Prosthetic actuation</span><img class="sketch" src="assets/sketch/thirdwayhand.svg" alt="Third Way Hand concept sketch" loading="lazy"></td>
+          <td><p>New ways to move a prosthetic hand beyond electric and body-powered designs, building on cable-driven hands.</p><a class="ask" href="mailto:alk6125@rit.edu?subject=Third%20Way%20Hand">Want to learn more? Email me</a></td>
+          <td class="st concept">Concept</td>
+        </tr>
+        <tr>
+          <td><span class="dev">Clearpane</span><span class="what">Privacy writing slate</span><img class="sketch" src="assets/sketch/clearpane.svg" alt="Clearpane concept sketch" loading="lazy"></td>
+          <td><p>Looks like plain glass when off, and becomes a touch and pen screen that bystanders cannot read.</p><a class="ask" href="mailto:alk6125@rit.edu?subject=Clearpane">Want to learn more? Email me</a></td>
+          <td class="st concept">Concept</td>
+        </tr>
+        <tr>
+          <td><span class="dev">PlanGlass</span><span class="what">Voice-controlled blueprint viewer</span><img class="sketch" src="assets/sketch/planglass.svg" alt="PlanGlass concept sketch" loading="lazy"></td>
+          <td><p>A clear, clipboard-sized slab that shows blueprints and zooms on voice command, inspired by watching a contractor read plans on a phone.</p><a class="ask" href="mailto:alk6125@rit.edu?subject=PlanGlass">Want to learn more? Email me</a></td>
+          <td class="st concept">Concept</td>
+        </tr>
+        <tr>
+          <td><span class="dev">Deskspace</span><span class="what">Gesture-controlled desk</span><img class="sketch" src="assets/sketch/deskspace.svg" alt="Deskspace concept sketch" loading="lazy"></td>
+          <td><p>A homework desk where you move and zoom content on the surface with your hands.</p><a class="ask" href="mailto:alk6125@rit.edu?subject=Deskspace">Want to learn more? Email me</a></td>
+          <td class="st concept">Concept</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- Future -->
+<section class="block" id="future">
+  <div class="wrap">
+    <div class="block-head">
+      <h2>Application interests</h2>
+      <p>Where I want this work to be useful. The long-term program maps one chain, and each link is testable.</p>
+    </div>
+    <ol class="chain" aria-label="Research chain">
+      <li>Experience</li>
+      <li>Changes inside the cell</li>
+      <li>Changes in how it communicates</li>
+      <li>Changed tissue function</li>
+      <li>Changed ability to join a new system</li>
+    </ol>
+    <div class="uses">
+      <div><h3>Transplants</h3><p>Why tag-matched grafts still struggle, and whether donor history predicts integration.</p></div>
+      <div><h3>Prosthetics and implants</h3><p>How tissue at a device interface adapts to loading, and why the signals a device reads drift over time.</p></div>
+      <div><h3>Engineered tissue</h3><p>Whether giving tissue a controlled history before implanting improves how it integrates.</p></div>
+      <div><h3>Cancer</h3><p>Whether a cell's mechanical history in a stiff tumor shapes where it can take hold next.</p></div>
+      <div><h3>Rehabilitation</h3><p>Why retraining is faster than first training, and how recovery could protect structural memory.</p></div>
+      <div><h3>Blood flow</h3><p>How the history of shear stress reprograms the cells lining blood vessels.</p></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer id="contact">
+  <div class="wrap grid">
+    <div>
+      <h2>Contact</h2>
+      <p>I am looking for internships in computational biology, mathematical modeling and brain-computer interfaces.</p>
+      <p><a href="mailto:alk6125@rit.edu">alk6125@rit.edu</a></p>
+      <p><a href="https://github.com/abrikruger">GitHub</a></p>
+      <button class="theme-toggle" type="button">Light mode</button>
+    </div>
+    <dl>
+      <dt>Code</dt><dd>Python (NumPy, SciPy, scikit-learn, Matplotlib), MATLAB, R, Arduino</dd>
+      <dt>Signals</dt><dd>EEG, EMG and ECoG: causal filtering, spectral features, decoding</dd>
+      <dt>Modeling</dt><dd>ODE and stochastic models, attractor and threshold models, compartment models</dd>
+      <dt>Rigor</dt><dd>Pre-registration, cross-validation, permutation tests, reporting null results</dd>
+      <dt>Research</dt><dd>Study design, interviews, surveys, scientific writing</dd>
+      <dt>Education</dt><dd>M.S. Human-Computer Interaction, RIT, expected 2028. B.A. Psychology, SUNY Geneseo, 2024</dd>
+      <dt>Training</dt><dd>Bioinformatics for Biologists: genomics datasets and the Linux command line (in progress). NIH Introduction to the Principles and Practice of Clinical Research (in progress). CITI human-subjects training</dd>
+    </dl>
+  </div>
+</footer>
+
+</body>
+</html>

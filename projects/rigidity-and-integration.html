@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rigidity and Integration | Abri Kruger</title>
+<meta name="description" content="Could a tissue's rigidity and memory depth decide how well it integrates? A research direction by Abri Kruger.">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<meta name="theme-color" content="#0f2a2e">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Rigidity and Integration | Abri Kruger">
+<meta property="og:description" content="Could a tissue's rigidity and memory depth decide how well it integrates? A research direction by Abri Kruger.">
+<meta property="og:url" content="https://abrikruger.github.io/projects/rigidity-and-integration.html">
+<meta property="og:image" content="https://abrikruger.github.io/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Karla:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/theme.js"></script>
+</head>
+<body>
+<header class="topbar"><div class="wrap"><a class="name" href="../index.html">Abri Kruger</a><nav aria-label="Sections"><a href="../index.html#research">Research</a><a href="../index.html#modeling">Modeling</a><a href="../index.html#bci">BCI</a><a href="../index.html#ai">AI</a><a href="../index.html#hardware">Hardware</a><a href="../index.html#contact">Contact</a></nav></div></header>
+<main>
+<section class="proj-head"><div class="wrap">
+  <a class="back" href="../index.html#research">Back to all projects</a>
+  <h1>Rigidity and Integration</h1>
+  <p class="sub">Could how rigid a tissue is, and how deep its memory runs, decide how well it integrates?</p>
+  <dl class="facts">
+    <div><dt>Type</dt><dd>Research direction</dd></div>
+    <div><dt>When</dt><dd>November 2026</dd></div>
+    <div><dt>Status</dt><dd>Hypothesis stage</dd></div>
+    <div><dt>Builds on</dt><dd>Resistance Without Influence, cell mechanics review</dd></div>
+  </dl>
+</div></section>
+
+<article class="article"><div class="wrap">
+  <h2>The question</h2>
+  <p>I am curious how biological systems integrate with each other: a graft with a host, a transplanted hand with a body, an implant with the tissue around it. And I want to know how much of that can be explained by mechanics.</p>
+
+  <h2>Where it starts</h2>
+  <p>In my model tissue, grafts that looked identical but carried older memory held out about 35% longer before being absorbed. When memory reshaped each cell's preferred state, some old grafts never gave way at all. In the model, deep memory behaves like rigidity: it holds its ground, but it does not take over.</p>
+  <figure class="fig">
+    <div class="plate"><img src="../assets/fig/graft_tissue.png" alt="Schematic of a graft in a model tissue: graft cells inside a host, local coupling between four neighbors, and two outcomes, host absorbs graft or graft takes over host." loading="lazy"></div>
+    <figcaption>The graft model. Old memory slows only the cells that are changing, which are mostly on the losing side.</figcaption>
+  </figure>
+
+  <h2>The mechanics link</h2>
+  <p>In network mechanics, connected is not the same as rigid. Near the rigidity threshold, small changes in structure produce large changes in stiffness. That makes rigidity something that might be tuned, rather than a fixed property.</p>
+
+  <h2>Hypothesis</h2>
+  <p>Tuning a graft's or host's rigidity, whether its mechanical stiffness or the depth of its memory, could make integration easier. The trade-off to test is that a less rigid graft may integrate more easily but lose its own identity and function. The question is where the sweet spot sits.</p>
+
+  <h2>First test</h2>
+  <ul>
+    <li>Add a mechanical stiffness variable to the existing tissue model.</li>
+    <li>Sweep stiffness against memory depth.</li>
+    <li>Measure time to integration and how much of the graft's identity survives.</li>
+    <li>Write the predictions and pass or fail criteria down before running, as in my other projects.</li>
+  </ul>
+
+  <h2>Where it would matter</h2>
+  <ul>
+    <li><strong>Limb transplants.</strong> After a hand transplant, motor recovery often comes before fine sensation, and the donor hand brings its own stiffness and tendon mechanics that the body has to adjust to.</li>
+    <li><strong>Organ transplants.</strong> Matching is built around tags, and leaves a tissue's history out.</li>
+    <li><strong>Synthetic organs and engineered tissue.</strong> Mechanical compatibility could be designed in, or tissue could be given a controlled history before implanting.</li>
+    <li><strong>Implants and brain interfaces.</strong> A stiffness mismatch at a device interface is a known driver of scarring, which also degrades the signals a brain interface can read.</li>
+  </ul>
+
+  <div class="next-prev"><a href="tags-and-tension.html">Previous: Tags and Tension</a><a href="resistance-without-influence.html">Next: Resistance Without Influence</a></div>
+</div></article>
+</main>
+</body>
+</html>

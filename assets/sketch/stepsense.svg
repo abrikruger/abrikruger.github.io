@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" role="img" aria-label="StepSense concept sketch: a micro:bit on a wrist strap reading motion range and sorting it into still, walking and running.">
+<defs>
+  <pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse">
+    <path d="M16 0H0V16" fill="none" stroke="#dbe7e3" stroke-width="0.8"/>
+  </pattern>
+  <filter id="pencil" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="2.6" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+</defs>
+<rect width="400" height="260" fill="#fbfcfb"/>
+<rect width="400" height="260" fill="url(#grid)"/>
+<g filter="url(#pencil)" fill="none" stroke="#33413e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M40 120 C90 108 150 108 200 120"/>
+<path d="M40 176 C90 186 150 186 200 176"/>
+<rect x="84" y="98" width="76" height="96" rx="6"/>
+<circle cx="98" cy="120" r="2.2" fill="#33413e"/>
+<circle cx="98" cy="132" r="2.2" fill="#33413e"/>
+<circle cx="98" cy="144" r="2.2" fill="#33413e"/>
+<circle cx="98" cy="156" r="2.2" fill="#33413e"/>
+<circle cx="98" cy="168" r="2.2" fill="#33413e"/>
+<circle cx="110" cy="120" r="2.2" fill="#33413e"/>
+<circle cx="110" cy="132" r="2.2" fill="#33413e"/>
+<circle cx="110" cy="144" r="2.2" fill="#33413e"/>
+<circle cx="110" cy="156" r="2.2" fill="#33413e"/>
+<circle cx="110" cy="168" r="2.2" fill="#33413e"/>
+<circle cx="122" cy="120" r="2.2" fill="#33413e"/>
+<circle cx="122" cy="132" r="2.2" fill="#33413e"/>
+<circle cx="122" cy="144" r="2.2" fill="#33413e"/>
+<circle cx="122" cy="156" r="2.2" fill="#33413e"/>
+<circle cx="122" cy="168" r="2.2" fill="#33413e"/>
+<circle cx="134" cy="120" r="2.2" fill="#33413e"/>
+<circle cx="134" cy="132" r="2.2" fill="#33413e"/>
+<circle cx="134" cy="144" r="2.2" fill="#33413e"/>
+<circle cx="134" cy="156" r="2.2" fill="#33413e"/>
+<circle cx="134" cy="168" r="2.2" fill="#33413e"/>
+<circle cx="146" cy="120" r="2.2" fill="#33413e"/>
+<circle cx="146" cy="132" r="2.2" fill="#33413e"/>
+<circle cx="146" cy="144" r="2.2" fill="#33413e"/>
+<circle cx="146" cy="156" r="2.2" fill="#33413e"/>
+<circle cx="146" cy="168" r="2.2" fill="#33413e"/>
+<path d="M122 82 L122 54 M116 60 L122 52 L128 60" stroke="#1f6b55"/>
+<path d="M176 146 L206 146 M200 140 L208 146 L200 152" stroke="#1f6b55"/>
+<path d="M228 196 L380 196"/>
+<path d="M252 188 L252 204 M330 188 L330 204" stroke="#285d8a"/>
+<text x="234" y="222" text-anchor="start" stroke="none" fill="#33413e" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="13">still</text>
+<text x="276" y="222" text-anchor="start" stroke="none" fill="#33413e" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="13">walking</text>
+<text x="344" y="222" text-anchor="start" stroke="none" fill="#33413e" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="13">running</text>
+<text x="246" y="182" text-anchor="start" stroke="none" fill="#285d8a" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="12">T1</text>
+<text x="324" y="182" text-anchor="start" stroke="none" fill="#285d8a" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="12">T2</text>
+<text x="24" y="40" text-anchor="start" stroke="none" fill="#33413e" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="17">StepSense</text>
+<text x="228" y="96" text-anchor="start" stroke="none" fill="#33413e" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="13">motion range</text>
+<text x="228" y="114" text-anchor="start" stroke="none" fill="#33413e" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="13">over a short window</text>
+<text x="228" y="160" text-anchor="start" stroke="none" fill="#285d8a" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="13">thresholds halfway</text>
+<text x="228" y="176" text-anchor="start" stroke="none" fill="#285d8a" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="13">between calibrations</text>
+</g>
+</svg>

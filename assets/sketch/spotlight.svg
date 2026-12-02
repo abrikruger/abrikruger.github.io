@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" role="img" aria-label="Spotlight concept sketch: a listener in a noisy room selecting one talker by facing them, tapping a phone, or by EEG attention decoding.">
+<defs>
+  <pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse">
+    <path d="M16 0H0V16" fill="none" stroke="#dbe7e3" stroke-width="0.8"/>
+  </pattern>
+  <filter id="pencil" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="2.6" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+</defs>
+<rect width="400" height="260" fill="#fbfcfb"/>
+<rect width="400" height="260" fill="url(#grid)"/>
+<g filter="url(#pencil)" fill="none" stroke="#33413e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="110" cy="150" r="28"/>
+<path d="M136 144 L146 150 L136 156"/>
+<path d="M104 122 C96 116 92 124 96 130 M104 178 C96 184 92 176 96 170" />
+<path d="M86 132 C76 150 76 150 86 168" stroke="#285d8a" stroke-dasharray="3 4"/>
+<path d="M140 140 L300 92" stroke="#1f6b55" stroke-width="2.4"/>
+<path d="M140 160 L300 132" stroke="#1f6b55" stroke-width="2.4"/>
+<circle cx="318" cy="110" r="16" stroke="#1f6b55"/>
+<path d="M340 100 q8 10 0 20 M350 94 q12 16 0 32" stroke="#1f6b55"/>
+<circle cx="300" cy="210" r="16"/>
+<path d="M322 200 q8 10 0 20"/>
+<circle cx="220" cy="60" r="1.8" fill="#33413e"/>
+<circle cx="240" cy="40" r="1.8" fill="#33413e"/>
+<circle cx="360" cy="60" r="1.8" fill="#33413e"/>
+<circle cx="200" cy="230" r="1.8" fill="#33413e"/>
+<circle cx="250" cy="236" r="1.8" fill="#33413e"/>
+<circle cx="370" cy="180" r="1.8" fill="#33413e"/>
+<circle cx="190" cy="44" r="1.8" fill="#33413e"/>
+<circle cx="370" cy="236" r="1.8" fill="#33413e"/>
+<rect x="30" y="196" width="32" height="52" rx="5"/>
+<circle cx="46" cy="214" r="5" stroke="#1f6b55"/>
+<text x="24" y="40" text-anchor="start" stroke="none" fill="#33413e" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="17">Spotlight</text>
+<text x="24" y="60" text-anchor="start" stroke="none" fill="#1f6b55" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="13">choose who you hear</text>
+<text x="176" y="82" text-anchor="start" stroke="none" fill="#1f6b55" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="13">face the talker</text>
+<text x="70" y="238" text-anchor="start" stroke="none" fill="#33413e" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="13">tap to choose</text>
+<text x="24" y="112" text-anchor="start" stroke="none" fill="#285d8a" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="13">EEG band</text>
+<path d="M60 116 L84 136" stroke-width="1.2" stroke-dasharray="1 4"/>
+</g>
+</svg>

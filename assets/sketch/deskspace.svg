@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" role="img" aria-label="Deskspace concept sketch: a desk surface showing content that a hand moves and zooms with gestures.">
+<defs>
+  <pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse">
+    <path d="M16 0H0V16" fill="none" stroke="#dbe7e3" stroke-width="0.8"/>
+  </pattern>
+  <filter id="pencil" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="2.6" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+</defs>
+<rect width="400" height="260" fill="#fbfcfb"/>
+<rect width="400" height="260" fill="url(#grid)"/>
+<g filter="url(#pencil)" fill="none" stroke="#33413e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M30 200 L250 200 L370 130 L150 130 Z"/>
+<path d="M50 200 L50 248 M240 200 L240 248 M356 138 L356 190"/>
+<path d="M120 170 L190 170 L222 150 L152 150 Z" stroke="#285d8a"/>
+<path d="M220 186 L270 186 L294 172 L244 172 Z" stroke="#285d8a"/>
+<ellipse cx="166" cy="158" rx="7" ry="5" stroke="#1f6b55"/>
+<ellipse cx="206" cy="160" rx="7" ry="5" stroke="#1f6b55"/>
+<path d="M158 156 L136 150 M142 146 L134 150 L141 155" stroke="#1f6b55"/>
+<path d="M214 160 L240 160 M233 155 L241 160 L233 165" stroke="#1f6b55"/>
+<path d="M300 96 C290 120 230 128 214 150" stroke-width="1.2" stroke-dasharray="1 4"/>
+<text x="24" y="40" text-anchor="start" stroke="none" fill="#33413e" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="17">Deskspace</text>
+<text x="24" y="60" text-anchor="start" stroke="none" fill="#1f6b55" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="13">move and zoom on the surface</text>
+<text x="290" y="90" text-anchor="start" stroke="none" fill="#1f6b55" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="13">two fingers spread to zoom</text>
+</g>
+</svg>

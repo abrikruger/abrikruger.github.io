@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Learn Alone, Store Together | Abri Kruger</title>
+<meta name="description" content="A coupled-cell model separating learning from storage, by timing when coupling is blocked. By Abri Kruger.">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<meta name="theme-color" content="#0f2a2e">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Learn Alone, Store Together | Abri Kruger">
+<meta property="og:description" content="A coupled-cell model separating learning from storage, by timing when coupling is blocked. By Abri Kruger.">
+<meta property="og:url" content="https://abrikruger.github.io/projects/learn-alone-store-together.html">
+<meta property="og:image" content="https://abrikruger.github.io/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Karla:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/theme.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}]})"></script>
+</head>
+<body>
+<header class="topbar"><div class="wrap"><a class="name" href="../index.html">Abri Kruger</a><nav aria-label="Sections"><a href="../index.html#research">Research</a><a href="../index.html#modeling">Modeling</a><a href="../index.html#bci">BCI</a><a href="../index.html#ai">AI</a><a href="../index.html#hardware">Hardware</a><a href="../index.html#contact">Contact</a></nav></div></header>
+<main>
+<section class="proj-head"><div class="wrap">
+  <a class="back" href="../index.html#modeling">Back to all projects</a>
+  <h1>Learn Alone, Store Together</h1>
+  <p class="sub">Cells learn locally, but need each other to keep it.</p>
+  <dl class="facts">
+    <div><dt>Type</dt><dd>Model and experiment design</dd></div>
+    <div><dt>When</dt><dd>October 2026</dd></div>
+    <div><dt>Status</dt><dd>Simulated; wet-lab version designed</dd></div>
+    <div><dt>Tools</dt><dd>Python ODE simulation</dd></div>
+  </dl>
+</div></section>
+
+<article class="article"><div class="wrap">
+  <h2>The question</h2>
+  <p>Are learning, acquiring a change, and storage, keeping it, two separate processes? If they are, coupling between cells might be needed only for storage, and only during a limited window.</p>
+
+  <h2>Working picture</h2>
+  <ul>
+    <li>A cell learns on its own, quickly, with no communication needed.</li>
+    <li>The changed cell raises a shared signal that activates nearby cells, much like quorum sensing in bacteria.</li>
+    <li>Above a threshold, coupling stores the change by pulling the group into a stable state. Below it, averaging treats the change as noise and it fades.</li>
+  </ul>
+  <p>This reconciles two findings from the literature: averaging between coupled cells erases their differences, and cells without a nucleus still show history effects, which points to a fast layer for learning and a slower one for holding.</p>
+
+  <h2>The model</h2>
+  <p>Each of 100 cells has a fast state <em>c<sub>i</sub></em>. The group shares one signal <em>S</em>. Model B adds a slow per-cell mark <em>m<sub>i</sub></em>. The switch <em>k</em> is 1 normally and 0 while coupling is blocked.</p>
+  <figure class="eqfig">
+    <div class="math">\[ \frac{dc_i}{dt} = u_i(1-c_i) - \lambda c_i + k\big[g(\bar c - c_i) + \beta F(S)(1-c_i)\big] + \gamma m_i (1-c_i) \]</div>
+    <div class="math">\[ \frac{dS}{dt} = k\,\alpha\,\bar c - \delta S \qquad \frac{dm_i}{dt} = k\,k_m F(S)(1-m_i) \qquad F(S) = \frac{S^n}{\theta^n + S^n} \]</div>
+    <dl>
+      <dt>\(u_i(1-c_i)\)</dt><dd>learning: the stimulus changes the cell on its own</dd>
+      <dt>\(\lambda c_i\)</dt><dd>decay: a local change fades without support</dd>
+      <dt>\(g(\bar c - c_i)\)</dt><dd>averaging toward the group mean</dd>
+      <dt>\(\beta F(S)(1-c_i)\)</dt><dd>storage, switched on once the shared signal passes threshold \(\theta\)</dd>
+      <dt>\(\gamma m_i(1-c_i)\)</dt><dd>support from the slow per-cell mark (Model B only)</dd>
+    </dl>
+  </figure>
+
+  <h2>Results</h2>
+  <figure class="fig">
+    <div class="plate"><img src="../assets/fig/block_main.png" alt="Bar chart of stored state at 72 hours for Model A and Model B, under no block, blocking during the stimulus, and blocking 0 to 2, 2 to 6 and 6 to 24 hours after." loading="lazy"></div>
+    <figcaption>Same stimulus in every group. Only Model B keeps the state when coupling is blocked late.</figcaption>
+  </figure>
+  <ul>
+    <li><strong>Learning stays local.</strong> Every group learned the same amount, about 0.73, even with coupling blocked.</li>
+    <li><strong>Early blocks erase storage</strong> in both models.</li>
+    <li><strong>Late blocks separate the models.</strong> Model A lost the state to any block. Model B kept it (0.86) when coupling was blocked from 2 hours after the stimulus onward.</li>
+    <li><strong>Storage has a sudden threshold.</strong> It stayed near zero up to 60% of cells stimulated, then jumped at 80%.</li>
+  </ul>
+  <figure class="fig">
+    <div class="plate"><img src="../assets/fig/block_threshold.png" alt="Threshold test showing stored state against the fraction of cells stimulated." loading="lazy"></div>
+    <figcaption>The threshold test: storage switches on once enough of the group is stimulated.</figcaption>
+  </figure>
+
+  <h2>Limits</h2>
+  <ul>
+    <li>Coupling is to the group average, not to specific neighbors.</li>
+    <li>Coupling strengths do not change.</li>
+    <li>Pulse spacing has not been tested yet.</li>
+  </ul>
+
+  <h2>Next</h2>
+  <ul>
+    <li>A pulsing test: the same total stimulus split into pulses, looking for a spacing sweet spot.</li>
+    <li>A neighbor-to-neighbor coupling version.</li>
+    <li>The wet-lab version: block electrical or secreted coupling during or after stimulation, then re-challenge after rest.</li>
+  </ul>
+
+  <div class="next-prev"><a href="where-history-lives.html">Previous: Where History Lives</a><a href="same-movement-different-past.html">Next: Same Movement, Different Past</a></div>
+</div></article>
+</main>
+</body>
+</html>
